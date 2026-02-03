@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 40px auto;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9em;
+      display: none;
+    }
+
+    input:invalid:not(:focus):not(:placeholder-shown) + .error {
+      display: block;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px;
+      width: 100%;
+    }
+
+    #success {
+      margin-top: 20px;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="registrationForm">
+    <label>
+      Full Name
+      <input
+        type="text"
+        name="fullname"
+        required
+        minlength="5"
+        maxlength="50"
+        placeholder=" "
+      />
+      <div class="error">Full Name must be 5–50 characters.</div>
+    </label>
+
+    <label>
+      Email
+      <input
+        type="email"
+        name="email"
+        required
+        placeholder=" "
+      />
+      <div class="error">Please enter a valid email address.</div>
+    </label>
+
+    <label>
+      Password
+      <input
+        type="password"
+        name="password"
+        required
+        minlength="8"
+        maxlength="20"
+        placeholder=" "
+      />
+      <div class="error">Password must be 8–20 characters.</div>
+    </label>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <div id="success"></div>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const success = document.getElementById("success");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (form.checkValidity()) {
+        const name = form.fullname.value;
+        success.textContent = `Thanks for registering, ${name}`;
+        form.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
